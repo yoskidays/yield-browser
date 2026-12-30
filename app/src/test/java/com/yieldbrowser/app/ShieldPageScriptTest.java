@@ -98,6 +98,13 @@ public class ShieldPageScriptTest {
         assertTrue(script.contains("[data-ad-slot]"));
         assertTrue(script.contains("function antiAdblockText"));
         assertTrue(script.contains("function cleanAntiAdblock"));
+        assertTrue(script.contains("function hideAntiAdblockNode"));
+        assertTrue(script.contains("function unlockScroll"));
+        assertTrue(script.contains("yield-anti-adblock-style"));
+        assertTrue(script.contains("yield-scroll-unlock::before"));
+        assertTrue(script.contains("data-yield-anti-adblock"));
+        assertTrue(script.contains("touch-action:auto!important"));
+        assertTrue(script.contains("S.antiAdblockSeen"));
         assertTrue(script.contains("pemblokir\\s*iklan"));
         assertTrue(script.contains("stickyAdBar(el)"));
         assertTrue(script.contains("readerInlineAd(el)"));
