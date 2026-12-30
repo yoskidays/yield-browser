@@ -88,6 +88,25 @@ public class ShieldPageScriptTest {
     }
 
     @Test
+    public void hidesInlineAndStickyReaderAdsWithoutBreakingChapterLinks() {
+        String script = ShieldPageScript.documentStart(true, true, true, true, true);
+        assertTrue(script.contains("function stickyAdBar"));
+        assertTrue(script.contains("function readerInlineAd"));
+        assertTrue(script.contains("highperformanceformat"));
+        assertTrue(script.contains("[class*=iklan]"));
+        assertTrue(script.contains("[class*=kln]"));
+        assertTrue(script.contains("[data-ad-slot]"));
+        assertTrue(script.contains("stickyAdBar(el)"));
+        assertTrue(script.contains("readerInlineAd(el)"));
+        String css = BrowserUtils.buildAdBlockCosmeticCss();
+        assertTrue(css.contains(".iklan"));
+        assertTrue(css.contains(".kln"));
+        assertTrue(css.contains(".floating-ad"));
+        assertTrue(css.contains(".sticky-banner"));
+        assertTrue(css.contains("highperformanceformat"));
+    }
+
+    @Test
     public void runtimeConfigCanDisableProtectionWithoutReload() {
         String script = ShieldPageScript.runtimeConfig(false, false, false, false, false);
         assertTrue(script.contains("enabled:false"));

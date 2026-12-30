@@ -156,6 +156,22 @@ public class ShieldEngineV2Test {
     }
 
     @Test
+    public void blocksSyncedAdNetworksOnKomikuToReader() {
+        String komikuToChapter = "https://komiku.to/example-manga-chapter-12/";
+        assertTrue(ShieldEngineV2.isReaderOrContentPage(komikuToChapter));
+        assertTrue(ShieldEngineV2.shouldBlockSubresource(
+                "https://www.highperformanceformat.com/invoke.js", komikuToChapter, false));
+        assertTrue(ShieldEngineV2.shouldBlockSubresource(
+                "https://ads.pubmatic.com/AdServer/js/pwt.js", komikuToChapter, false));
+        assertTrue(ShieldEngineV2.shouldBlockSubresource(
+                "https://static.criteo.net/js/ld/publishertag.js", komikuToChapter, false));
+        assertTrue(ShieldEngineV2.shouldBlockMainFrameNavigation(
+                "https://smartlink.example.com/offer", komikuToChapter, true, true, false, false));
+        assertFalse(ShieldEngineV2.shouldBlockMainFrameNavigation(
+                "https://komiku.to/example-manga-chapter-13/", komikuToChapter, true, true, false, false));
+    }
+
+    @Test
     public void videoPagesDisableLegacyDuplicateClickGuard() {
         assertFalse(ShieldEngineV2.shouldUseLegacyClickGuard(
                 "https://javtiful.com/id/video/61787/mdsr-0006-2", true));

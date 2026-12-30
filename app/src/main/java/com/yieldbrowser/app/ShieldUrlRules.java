@@ -58,7 +58,7 @@ final class ShieldUrlRules {
             Pattern.CASE_INSENSITIVE);
 
     static final Pattern KNOWN_AD_HOST = Pattern.compile(
-            "(?:^|\\.)(?:doubleclick\\.net|googlesyndication\\.com|googleadservices\\.com|adservice\\.google\\.[a-z.]+|onclickads\\.net|clickadu\\.com|popads\\.net|popcash\\.net|propellerads\\.com|adsterra\\.com|hilltopads\\.net|exoclick\\.com|trafficjunky\\.net|juicyads\\.com|admaven\\.com|realsrv\\.com|taboola\\.com|outbrain\\.com|mgid\\.com|revcontent\\.com|hotterydiseur\\.[a-z.]+|sewarsremeets\\.[a-z.]+|invest-tracing\\.[a-z.]+|moonlighttha[a-z0-9.-]*)$",
+            "(?:^|\\.)(?:doubleclick\\.net|googlesyndication\\.com|googleadservices\\.com|adservice\\.google\\.[a-z.]+|onclickads\\.net|clickadu\\.com|popads\\.net|popcash\\.net|popunder[a-z0-9.-]*|propellerads\\.com|adsterra\\.com|hilltopads\\.net|exoclick\\.com|trafficjunky\\.net|juicyads\\.com|admaven\\.com|realsrv\\.com|taboola\\.com|outbrain\\.com|mgid\\.com|revcontent\\.com|hotterydiseur\\.[a-z.]+|sewarsremeets?\\.[a-z.]+|invest-tracing\\.[a-z.]+|moonlighttha[a-z0-9.-]*|highperformanceformat\\.[a-z.]+|highperformancedisplayformat\\.[a-z.]+|xmladfeed[a-z0-9.-]*|smartlink[a-z0-9.-]*|pushpush[a-z0-9.-]*|pushengage\\.[a-z.]+|pushwoosh\\.[a-z.]+|adnxs\\.com|rubiconproject\\.com|pubmatic\\.com|openx\\.net|criteo\\.(?:com|net)|adsrvr\\.org|yieldmo\\.com|moatads\\.com|amazon-adsystem\\.com|unityads\\.unity3d\\.com|applovin\\.com|adcolony\\.com|scorecardresearch\\.com|quantserve\\.com)$",
             Pattern.CASE_INSENSITIVE);
 
     static final Pattern TRUSTED_DOWNLOAD_HOST = Pattern.compile(

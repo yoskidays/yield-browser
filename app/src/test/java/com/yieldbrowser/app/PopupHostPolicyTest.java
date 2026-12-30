@@ -27,8 +27,10 @@ public class PopupHostPolicyTest {
         String[] patterns = new String[]{
                 "hotterydiseur", "sewarsremeets", "sewarsremeet", "onclickads", "clickadu", "popads", "popcash",
                 "popunder", "adsterra", "propellerads", "hilltopads", "exoclick", "trafficjunky", "juicyads",
-                "admaven", "pushpush", "pushengage", "pushwoosh", "realsrv", "invest-tracing", "highperformanceformat",
-                "highperformancedisplayformat", "xmladfeed", "rotator", "smartlink", "adnxs", "rubiconproject",
+                "admaven", "pushpush", "pushengage", "pushwoosh", "realsrv", "invest-tracing", "moonlighttha",
+                "highperformanceformat", "highperformancedisplayformat", "xmladfeed", "rotator", "smartlink",
+                "adnxs", "rubiconproject", "pubmatic", "openx", "criteo", "adsrvr", "yieldmo", "moatads",
+                "amazon-adsystem", "unityads", "applovin", "adcolony", "scorecardresearch", "quantserve",
                 "taboola", "outbrain", "mgid", "revcontent", "doubleclick", "googlesyndication", "googleadservices"
         };
         for (String pattern : patterns) {
