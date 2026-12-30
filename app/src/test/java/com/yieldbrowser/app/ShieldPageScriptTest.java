@@ -96,6 +96,9 @@ public class ShieldPageScriptTest {
         assertTrue(script.contains("[class*=iklan]"));
         assertTrue(script.contains("[class*=kln]"));
         assertTrue(script.contains("[data-ad-slot]"));
+        assertTrue(script.contains("function antiAdblockText"));
+        assertTrue(script.contains("function cleanAntiAdblock"));
+        assertTrue(script.contains("pemblokir\\s*iklan"));
         assertTrue(script.contains("stickyAdBar(el)"));
         assertTrue(script.contains("readerInlineAd(el)"));
         String css = BrowserUtils.buildAdBlockCosmeticCss();
