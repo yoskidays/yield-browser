@@ -101,6 +101,7 @@ public class ShieldPageScriptTest {
         assertTrue(script.contains("function hideAntiAdblockNode"));
         assertTrue(script.contains("function unlockScroll"));
         assertTrue(script.contains("yield-anti-adblock-style"));
+        assertTrue(script.contains("yield-scroll-unlock::before"));
         assertTrue(script.contains("data-yield-anti-adblock"));
         assertTrue(script.contains("touch-action:auto!important"));
         assertTrue(script.contains("S.antiAdblockSeen"));
