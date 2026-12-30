@@ -465,6 +465,7 @@ abstract class YieldActivityState extends Activity
             "pubmatic.com",
             "openx.net",
             "criteo.com",
+            "criteo.net",
             "taboola.com",
             "outbrain.com",
             "adsrvr.org",
@@ -498,7 +499,19 @@ abstract class YieldActivityState extends Activity
             "trafficjunky.net",
             "juicyads.com",
             "admaven.com",
-            "realsrv.com"
+            "realsrv.com",
+            "hotterydiseur.",
+            "sewarsremeets.",
+            "sewarsremeet.",
+            "invest-tracing.",
+            "moonlighttha",
+            "highperformanceformat.",
+            "highperformancedisplayformat.",
+            "smartlink",
+            "xmladfeed",
+            "pushpush",
+            "pushengage.",
+            "pushwoosh."
     };
 
     // 1x1 GIF transparan (43 byte). Dikembalikan untuk request gambar iklan yang diblokir agar
