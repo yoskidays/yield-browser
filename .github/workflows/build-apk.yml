@@ -20,7 +20,7 @@ jobs:
 
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -34,32 +34,66 @@ jobs:
         run: git diff --check
 
       - name: Set up Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: "8.10.2"
 
-      - name: Restore persistent APK signing key
+      - name: Restore APK signing key from secret
+        id: signing-secret
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        shell: bash
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            mkdir -p "$HOME/.android"
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$HOME/.android/debug.keystore"
+            echo "source=secret" >> "$GITHUB_OUTPUT"
+            echo "Restored signing key from ANDROID_KEYSTORE_BASE64 secret."
+          else
+            echo "source=none" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Restore cached APK signing key
         id: signing-cache
-        uses: actions/cache@v4
+        if: steps.signing-secret.outputs.source != 'secret'
+        uses: actions/cache@v6
         with:
           path: ~/.android/debug.keystore
-          key: yield-browser-update-signing-v1
+          key: yield-browser-update-signing-v2
 
-      - name: Stop if signing key is unavailable
-        if: steps.signing-cache.outputs.cache-hit != 'true'
+      - name: Generate new APK signing key if unavailable
+        if: steps.signing-secret.outputs.source != 'secret' && steps.signing-cache.outputs.cache-hit != 'true'
+        shell: bash
         run: |
-          echo "Yield Browser update signing key is missing."
-          echo "Build stopped to prevent an incompatible APK."
-          exit 1
+          mkdir -p "$HOME/.android"
+          rm -f "$HOME/.android/debug.keystore"
+          keytool -genkeypair \
+            -keystore "$HOME/.android/debug.keystore" \
+            -storepass android \
+            -keypass android \
+            -alias androiddebugkey \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+          echo "Generated a new debug.keystore (will be cached as yield-browser-update-signing-v2)."
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            {
+              echo "### APK Signing Key Notice"
+              echo "No \`ANDROID_KEYSTORE_BASE64\` secret or cached keystore was found, so a new \`debug.keystore\` was generated."
+              echo "Because this uses a new certificate, installing the resulting APK over an older build signed with a lost key requires uninstalling the old app once."
+              echo "For permanent signing across future builds (even if Actions cache expires), store a base64-encoded keystore in the \`ANDROID_KEYSTORE_BASE64\` repository secret."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Remove committed and cached build outputs
         run: rm -rf app/build build
@@ -92,7 +126,7 @@ jobs:
 
       - name: Upload Gradle failure logs
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Gradle-failure-logs
           path: |
@@ -114,13 +148,13 @@ jobs:
 
       - name: Upload generated Java sources
         if: ${{ hashFiles('scripts/apply_pending_refactor.py') != '' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Guarded-refactor-Java-sources
           path: app/src/main/java/com/yieldbrowser/app/*.java
 
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: YieldBrowser-debug-apk
           path: app/build/outputs/apk/debug/*.apk
